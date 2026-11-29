@@ -32,20 +32,11 @@ public class EntityRendererMixin {
     @WrapOperation(
             method = "submitNameDisplay(Lnet/minecraft/client/renderer/entity/state/EntityRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;I)V",
             at = @At(value = "INVOKE", target =
-                    //? <=26.1
-                    "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitNameTag(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/phys/Vec3;ILnet/minecraft/network/chat/Component;ZIDLnet/minecraft/client/renderer/state/level/CameraRenderState;)V"
-                    //? >=26.2
-                    //"Lnet/minecraft/client/renderer/SubmitNodeCollector;submitNameTag(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/phys/Vec3;ILnet/minecraft/network/chat/Component;ZILnet/minecraft/client/renderer/state/level/CameraRenderState;)V"
+                    "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitNameTag(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/world/phys/Vec3;ILnet/minecraft/network/chat/Component;ZILnet/minecraft/client/renderer/state/level/CameraRenderState;)V"
             )
     )
-    private void pas$submitNameTag
-            //? <=26.1 {
-            (net.minecraft.client.renderer.SubmitNodeCollector instance, PoseStack poseStack, Vec3 vec3, int i1, Component displayName, boolean b, int i2, double v, net.minecraft.client.renderer.state.level.CameraRenderState cameraRenderState, Operation<Void> original) {
-            Consumer<Component> renderer = c -> original.call(instance, poseStack, vec3, i1, c, b, i2, v, cameraRenderState);
-            //?} else {
-            /*(SubmitNodeCollector instance, PoseStack poseStack, Vec3 vec3, int i1, Component displayName, boolean b, int i2, CameraRenderState cameraRenderState, Operation<Void> original){
-            Consumer<Component> renderer = c -> original.call(instance, poseStack, vec3, i1, c, b, i2, cameraRenderState);
-            *///?}
+    private void pas$submitNameTag(SubmitNodeCollector instance, PoseStack poseStack, Vec3 vec3, int i1, Component displayName, boolean b, int i2, CameraRenderState cameraRenderState, Operation<Void> original) {
+        Consumer<Component> renderer = c -> original.call(instance, poseStack, vec3, i1, c, b, i2, cameraRenderState);
         if (displayName.getString().contains("|") && PasConfig.getInstance().isHideParamsOnLabel() && PasConfig.getInstance().isEnableMod()) {
             Component newName = getNameWithoutParams(NameInfo.parse(displayName));
             renderer.accept(newName);

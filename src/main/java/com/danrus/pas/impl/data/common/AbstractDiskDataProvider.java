@@ -121,7 +121,7 @@ public abstract class AbstractDiskDataProvider<T extends DataHolder> implements 
     public void invalidateData(NameInfoLike infoLike) {
         forEachLike(infoLike, info -> {
             String fileName = InfoTranslators.getInstance()
-                    .toFileName(getDataHolderClass(), info);
+                    .toFileName(getDataHolderClass(), info) + ".png";
             Path filePath = cachePath.resolve(fileName);
 
             if (filePath.toFile().exists()) {

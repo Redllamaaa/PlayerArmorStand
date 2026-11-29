@@ -97,7 +97,7 @@ public abstract class AbstractDataRepository<T extends DataHolder> implements Da
     @Override
     public boolean cancelRedownload(NameInfo info) {
         for (var source : sources) {
-            if (!source.cancelRedownload(info)) return true;
+            if (source.cancelRedownload(info)) return true;
         }
         return false;
     }

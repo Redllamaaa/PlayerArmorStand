@@ -214,14 +214,14 @@ publishMods {
     val requiresLibs = property("pub.libs.required").toString().split(' ')
     val optionalLibs = property("pub.libs.optional").toString().split(' ')
 //    val optionalLibsModrinth = prop("pub.libs.optional.modrinth").toString().split(' ')
-    modrinth {
-        projectId = property("publish.modrinth").toString()
+    findProperty("publish.modrinth")?.let { modrinthProjectId -> modrinth {
+        projectId = modrinthProjectId.toString()
         accessToken = modrinthToken.toString()
         targets.forEach(minecraftVersions::add)
         requiresLibs.forEach{requires(it)}
         optionalLibs.forEach{optional(it)}
 //        optionalLibsModrinth.forEach{optional(it)}
-    }
+    } }
 
 //    curseforge {
 //        projectId = property("publish.curseforge").toString()

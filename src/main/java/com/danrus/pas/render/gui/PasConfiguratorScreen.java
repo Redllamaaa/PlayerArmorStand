@@ -88,8 +88,7 @@ public class PasConfiguratorScreen extends Screen {
         super(Component.literal("Player Armor Stand Configurator"));
         this.parent = parent;
         this.entity = new ArmorStand(Minecraft.getInstance().level, 0, 0, 0);
-        //? >=26.2
-        //this.entity.setId(-1);
+        this.entity.setId(-1);
         this.info = NameInfo.parse(parent.getNameInputValue()).toBuilder();
         setEntityName(this.info.compile());
 

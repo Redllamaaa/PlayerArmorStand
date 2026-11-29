@@ -60,10 +60,14 @@ public abstract class AbstractNamemcProvider<T extends DataHolder> implements Te
     }
 
     protected CompletableFuture<Identifier> getDownloadTask(NameInfo info) {
+        String namemcId = getNamemcId(info);
+        if (namemcId == null || namemcId.isBlank()) {
+            return CompletableFuture.failedFuture(new IllegalArgumentException("NameMC ID is empty for " + info));
+        }
         Identifier location = InfoTranslators.getInstance().toIdentifier(getDataHolderClass(), info);
         String fileName = InfoTranslators.getInstance().toFileName(getDataHolderClass(), info);
         Path filePath = AbstractDiskDataProvider.CACHE_PATH.resolve(fileName + ".png");
-        return TextureDownloader.downloadAndRegister(location, filePath, "https://s.namemc.com/i/" + getNamemcId(info) + ".png", shouldRemap());
+        return TextureDownloader.downloadAndRegister(location, filePath, "https://s.namemc.com/i/" + namemcId + ".png", shouldRemap());
     }
 
     protected abstract Class<? extends DataHolder> getDataHolderClass();
