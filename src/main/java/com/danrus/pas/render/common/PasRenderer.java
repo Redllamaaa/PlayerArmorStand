@@ -66,11 +66,11 @@ public class PasRenderer {
 
         if (settings.foil()) {
             for (ModelPart part : modelToRender.getOriginalParts()) {
-                drawPart(poseStack, part, RenderTypes.glint(), collector, packedLight, packedOverlay);
+                drawPart(poseStack, part, RenderTypes.entitySolidGlint(WOOD), collector, packedLight, packedOverlay);
             }
 
             for (ModelPart part : modelToRender.getPlayerParts()) {
-                drawPart(poseStack, part, RenderTypes.glint(), collector, packedLight, packedOverlay);
+                drawPart(poseStack, part, RenderTypes.entitySolidGlint(location), collector, packedLight, packedOverlay);
             }
         }
 
@@ -78,14 +78,14 @@ public class PasRenderer {
             drawPart(poseStack, modelToRender.getCape(), RenderTypes.entityTranslucent(capeData.getTexture()), collector, packedLight, packedOverlay);
 
             if (settings.foil()) {
-                drawPart(poseStack, modelToRender.getCape(), RenderTypes.glint(), collector, packedLight, packedOverlay);
+                drawPart(poseStack, modelToRender.getCape(), RenderTypes.entitySolidGlint(capeData.getTexture()), collector, packedLight, packedOverlay);
             }
         }
     }
 
     private void rotatePoseToUpsideDown(PoseStack poseStack) {
         poseStack.translate(0.0F, 0.975F, 0.0F);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(180.0F));
+        poseStack.rotateDegrees(Axis.ZP, 180.0F);
     }
 
     private void drawMeme(@NotNull Identifier texture, SubmitNodeCollector collector, PoseStack poseStack, int packedLight, int packedOverlay) {

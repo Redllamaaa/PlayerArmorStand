@@ -76,7 +76,7 @@ public class PasEntityRenderer extends LivingEntityRenderer<ArmorStand, ArmorSta
                 rotation = calculateOrientation(rotation);
 
                 poseStack.pushPose();
-                poseStack.mulPose(rotation);
+                poseStack.rotate(rotation);
                 poseStack.translate(0, -1, 0);
 
                 executeSubmit(data.get(), state, submitNodeCollector, poseStack, state.lightCoords);

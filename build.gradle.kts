@@ -72,7 +72,7 @@ modstitch {
 
     // Fabric Loom (Fabric)
     loom {
-        fabricLoaderVersion = "0.18.4"
+        fabricLoaderVersion = "0.20.1"
 
         // Configure loom like normal in this block.
         configureLoom {

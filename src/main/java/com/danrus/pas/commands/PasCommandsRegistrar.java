@@ -12,10 +12,7 @@ public class PasCommandsRegistrar<S> {
             dispatcher.register(
                     literal(s).executes((a) -> {
                                 Minecraft.getInstance()
-                                        //? <=26.1
-                                        .gui.getChat().addClientSystemMessage(PasCommands.defaultCommand());
-                                        //? >=26.2
-                                        //.gui.chatListener().handleSystemMessage(PasCommands.defaultCommand(), false);
+                                        .gui.chatListener().handleSystemMessage(PasCommands.defaultCommand(), false);
                                 return 1;
                             })
 //

@@ -14,6 +14,7 @@ import com.danrus.pas.impl.holder.CapeData;
 import com.danrus.pas.impl.holder.SkinData;
 import com.danrus.pas.managers.OverlayMessageManger;
 import com.danrus.pas.managers.PasManager;
+import com.danrus.pas.network.ClientProfileCache;
 import com.danrus.pas.utils.net.MojangUtils;
 import com.danrus.pas.utils.net.RestHelper;
 import com.danrus.pas.utils.net.TextureDownloader;
@@ -108,9 +109,21 @@ public class MojangProvider implements TextureProvider {
     }
 
     private CompletableFuture<Void> downloadProfile(NameInfo info) {
-        return MojangUtils.getUUID(info)
-                .thenCompose(this::downloadTexturedProfile)
-                .thenCompose(texturedProfile -> processTexturedProfile(texturedProfile, info))
+        return ClientProfileCache.lookup(info.base()).thenCompose(cached -> {
+                    if (cached.isPresent()) {
+                        try {
+                            if (cached.get().length() <= 16_384) {
+                                TexturedProfile profile = decodeTexturedProfile(cached.get());
+                                if (isValidTexturedProfile(profile) && hasSafeTextureUrls(profile)) {
+                                    return processTexturedProfile(profile, info);
+                                }
+                            }
+                        } catch (RuntimeException ignored) {}
+                    }
+                    return MojangUtils.getUUID(info)
+                            .thenCompose(this::downloadTexturedProfile)
+                            .thenCompose(profile -> processTexturedProfile(profile, info));
+                })
                 .whenComplete((ignored, throwable) -> {
                     if (throwable != null) {
                         doFail(info);
@@ -131,8 +144,7 @@ public class MojangProvider implements TextureProvider {
                         throw new RuntimeException("Invalid profile");
                     }
 
-                    String encodedSkin = EncodeUtils.decodeBase64(profile.properties[0].value);
-                    TexturedProfile texturedProfile = gson.fromJson(encodedSkin, TexturedProfile.class);
+                    TexturedProfile texturedProfile = decodeTexturedProfile(profile.properties[0].value);
 
                     if (!isValidTexturedProfile(texturedProfile)) {
                         throw new RuntimeException("Invalid textured profile");
@@ -140,6 +152,19 @@ public class MojangProvider implements TextureProvider {
 
                     return texturedProfile;
                 });
+    }
+
+    private TexturedProfile decodeTexturedProfile(String encoded) {
+        return gson.fromJson(EncodeUtils.decodeBase64(encoded), TexturedProfile.class);
+    }
+
+    private boolean hasSafeTextureUrls(TexturedProfile profile) {
+        return isSafeTextureUrl(profile.textures.SKIN == null ? null : profile.textures.SKIN.url)
+                && isSafeTextureUrl(profile.textures.CAPE == null ? null : profile.textures.CAPE.url);
+    }
+
+    private boolean isSafeTextureUrl(String url) {
+        return url == null || url.matches("https://textures\\.minecraft\\.net/texture/[a-fA-F0-9]+");
     }
 
     private CompletableFuture<Void> processTexturedProfile(TexturedProfile profile, NameInfo info) {

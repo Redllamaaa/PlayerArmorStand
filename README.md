@@ -9,6 +9,7 @@
  <br>- No Changes to Vanilla Armor Stands: works on servers!
  <br>- Rich Features: Capes, Arms width, overlay texture and more!
  <br>- Cool and Easy-to-Use skin configurator for anvil and armor poser mod
+ <br>- Fabric servers can cache Mojang profile textures for connected clients
 <br>
 <br>
 

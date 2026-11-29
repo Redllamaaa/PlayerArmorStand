@@ -1,5 +1,6 @@
 package com.danrus.pas.render.gui;
 
+import com.danrus.pas.PlayerArmorStandsClient;
 import com.danrus.pas.api.info.NameInfo;
 import com.danrus.pas.impl.features.CapeFeature;
 import com.danrus.pas.impl.features.DisplayNameFeature;
@@ -16,7 +17,6 @@ import com.danrus.pas.impl.data.skin.FileTextureSkinData;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
-import net.minecraft.util.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
@@ -94,7 +94,7 @@ public class PasConfiguratorScreen extends Screen {
         setEntityName(this.info.compile());
 
         this.acceptButton = Button.builder(Component.translatable("pas.menu.accept").withStyle(ChatFormatting.GREEN), b -> acceptName()).bounds(width, height/2 - 110, 100, 20).build();
-        this.cancelButton = Button.builder(Component.translatable("pas.menu.cancel").withStyle(ChatFormatting.RED), b -> Minecraft.getInstance().setScreen(parent.getScreen())).bounds(width, height/2 + 110, 100, 20).build();
+        this.cancelButton = Button.builder(Component.translatable("pas.menu.cancel").withStyle(ChatFormatting.RED), b -> Minecraft.getInstance().setScreenAndShow(parent.getScreen())).bounds(width, height/2 + 110, 100, 20).build();
 
         skinTabButton = new TabButton(5, 5, 80, 15, Component.translatable("pas.menu.tab.skin"));
         capeTabButton = new TabButton(105, 5, 80, 15, Component.translatable("pas.menu.tab.cape"));
@@ -159,7 +159,13 @@ public class PasConfiguratorScreen extends Screen {
         openFolderLabel = new TextWidget(0, 0, 100, 20, Component.translatable("pas.menu.tab.skin.open_folder"));
         openFolderButton = Button.builder(Component.translatable("pas.menu.tab.skin.open_folder.button"), button -> {
             FileTextureSkinData.SKINS_PATH.toFile().mkdirs();
-            Util.getPlatform().openFile(FileTextureSkinData.SKINS_PATH.toFile());
+            try {
+                if (java.awt.Desktop.isDesktopSupported()) {
+                    java.awt.Desktop.getDesktop().open(FileTextureSkinData.SKINS_PATH.toFile());
+                }
+            } catch (java.io.IOException exception) {
+                PlayerArmorStandsClient.LOGGER.error("Failed to open skins directory", exception);
+            }
         }).bounds(0, 0, 120, 20).build();
 
         this.tabManager = new TabManager(this);
@@ -458,7 +464,7 @@ public class PasConfiguratorScreen extends Screen {
 
     @Override
     public void onClose() {
-        this.minecraft.setScreen(parent.getScreen());
+        this.minecraft.setScreenAndShow(parent.getScreen());
         acceptName();
     }
 
@@ -489,7 +495,7 @@ public class PasConfiguratorScreen extends Screen {
     }
 
     private void acceptName() {
-        Minecraft.getInstance().setScreen(parent.getScreen());
+        Minecraft.getInstance().setScreenAndShow(parent.getScreen());
         String toAnvil = info.compile();
         parent.setNameInputValue(toAnvil);
     }

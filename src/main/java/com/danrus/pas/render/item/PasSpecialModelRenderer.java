@@ -83,7 +83,7 @@ public class PasSpecialModelRenderer implements SpecialModelRenderer<ItemRenderD
 
     private static void preparePose(PoseStack poseStack) {
         poseStack.translate(0.5, 0.75, 0.5);
-        poseStack.mulPose(Axis.ZP.rotationDegrees(180));
+        poseStack.rotateDegrees(Axis.ZP, 180);
         poseStack.scale(0.5f, 0.5f, 0.5f);
     }
 

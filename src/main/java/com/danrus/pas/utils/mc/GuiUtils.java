@@ -17,7 +17,7 @@ public class GuiUtils {
 
 
     public static Button.Builder getStandardButtonBuilder(Supplier<PasConfiguratorScreen> screenFactory) {
-        return getStandardButtonBuilder(b -> Minecraft.getInstance().setScreen(screenFactory.get()));
+        return getStandardButtonBuilder(b -> Minecraft.getInstance().setScreenAndShow(screenFactory.get()));
     }
 
     public static Button.Builder getStandardButtonBuilder(Button.OnPress onPress) {

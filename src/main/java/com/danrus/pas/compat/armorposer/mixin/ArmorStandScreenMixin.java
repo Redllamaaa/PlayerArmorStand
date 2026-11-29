@@ -21,7 +21,7 @@ public abstract class ArmorStandScreenMixin extends Screen {
 
     @Unique
     private Button configuratorButton = Button.builder(Component.translatable("pas.buttons.configurator"),
-                    button -> Minecraft.getInstance().setScreen(new PasConfiguratorScreen(new ArmorPoserNamer((ArmorStandScreen) (Object) this))))
+                    button -> Minecraft.getInstance().setScreenAndShow(new PasConfiguratorScreen(new ArmorPoserNamer((ArmorStandScreen) (Object) this))))
             .tooltip(Tooltip.create(Component.translatable("pas.buttons.configurator.tooltip")))
             .bounds(10, 10, 150, 20)
             .build();

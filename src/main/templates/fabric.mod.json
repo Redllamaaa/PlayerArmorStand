@@ -9,9 +9,12 @@
   ],
   "license": "${mod_license}",
   "icon": "assets/pas/icon.png",
-  "environment": "client",
+  "environment": "*",
   "entrypoints": {
     "main": [
+      "com.danrus.pas.loaders.fabric.FabricServerEntrypoint"
+    ],
+    "client": [
       "com.danrus.pas.loaders.fabric.FabricEntrypoint"
     ],
     "modmenu": [
