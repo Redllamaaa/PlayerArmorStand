@@ -19,6 +19,8 @@ import java.nio.file.Path;
 import java.util.concurrent.CompletableFuture;
 
 public class TextureDownloader {
+    private static final int MAX_TEXTURE_BYTES = 1024 * 1024;
+
     public static CompletableFuture<Identifier> downloadAndRegister(Identifier id, Path path, String uri, boolean remap) {
     return CompletableFuture.supplyAsync(() -> {
         NativeImage nativeImage;
@@ -61,7 +63,13 @@ public class TextureDownloader {
                 }
 
                 if (responseCode == 200) {
-                    byte[] data = connection.getInputStream().readAllBytes();
+                    byte[] data;
+                    try (InputStream input = connection.getInputStream()) {
+                        data = input.readNBytes(MAX_TEXTURE_BYTES + 1);
+                    }
+                    if (data.length > MAX_TEXTURE_BYTES) {
+                        throw new IOException("Texture exceeds maximum size of " + MAX_TEXTURE_BYTES + " bytes");
+                    }
 
                     // Пытаемся сохранить в кэш
                     try {
