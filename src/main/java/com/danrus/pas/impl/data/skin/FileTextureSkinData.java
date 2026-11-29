@@ -22,11 +22,6 @@ public class FileTextureSkinData extends AbstractFileTextureDataProvider<SkinDat
     }
 
     @Override
-    protected Path getCachePath() {
-        return SKINS_PATH;
-    }
-
-    @Override
     protected SkinData createDataHolder(Identifier texture) {
         SkinData newData = new SkinData();
         newData.setTexture(texture);

@@ -1,6 +1,5 @@
 package com.danrus.pas.impl.data.common;
 
-import com.danrus.pas.PlayerArmorStandsClient;
 import com.danrus.pas.api.data.DataHolder;
 import com.danrus.pas.api.data.DataProvider;
 import com.danrus.pas.api.data.DataRepository;
@@ -111,26 +110,7 @@ public abstract class AbstractFileTextureDataProvider<T extends DataHolder> impl
         }
     }
 
-    private T createFailed() {
-        T data = createDataHolder(defaultTexture());
-        data.setStatus(DownloadStatus.FAILED);
-        return data;
-    }
-
-    private List<Path> getCacheFiles() {
-        try {
-            return List.of(getCachePath().toFile().listFiles()).stream()
-                    .filter(file -> file.isFile() && file.getName().endsWith(".png"))
-                    .map(file -> file.toPath())
-                    .toList();
-        } catch (Exception e) {
-            PlayerArmorStandsClient.LOGGER.error("Error listing cache files in " + getCachePath(), e);
-            return List.of();
-        }
-    }
-
     protected abstract Path getFilePath(NameInfo info);
-    protected abstract Path getCachePath();
     protected abstract T createDataHolder(Identifier texture);
     protected abstract DataRepository<T> getDataManager();
     protected abstract String getProviderCode();

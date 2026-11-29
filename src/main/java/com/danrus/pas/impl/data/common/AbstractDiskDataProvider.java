@@ -1,6 +1,5 @@
 package com.danrus.pas.impl.data.common;
 
-import com.danrus.pas.PlayerArmorStandsClient;
 import com.danrus.pas.api.*;
 import com.danrus.pas.api.data.DataHolder;
 import com.danrus.pas.api.data.DataProvider;
@@ -142,18 +141,6 @@ public abstract class AbstractDiskDataProvider<T extends DataHolder> implements 
         T data = createDataHolder();
         data.setStatus(DownloadStatus.INVALID);
         return data;
-    }
-
-    private List<Path> getCacheFiles() {
-        try {
-            return List.of(cachePath.toFile().listFiles()).stream()
-                    .filter(file -> file.isFile() && file.getName().endsWith(".png"))
-                    .map(file -> file.toPath())
-                    .toList();
-        } catch (Exception e) {
-            PlayerArmorStandsClient.LOGGER.error("Error listing cache files in " + cachePath, e);
-            return List.of();
-        }
     }
 
     protected abstract T createDataHolder();
