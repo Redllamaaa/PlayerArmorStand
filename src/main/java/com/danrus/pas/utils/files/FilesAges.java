@@ -42,9 +42,9 @@ public class FilesAges {
         return days * 24 * 60 * 60 * 1000;
     }
 
-    public static int millisFromSkinReloadTime(SkinReloadTime time){
+    public static long millisFromSkinReloadTime(SkinReloadTime time){
         return switch (time) {
-            case NEVER -> Integer.MAX_VALUE;
+            case NEVER -> Long.MAX_VALUE;
             case HOUR_12 -> millisFromHours(12);
             case DAY_1 -> millisFromDays(1);
             case DAY_3 -> millisFromDays(3);
@@ -66,7 +66,7 @@ public class FilesAges {
         }
     }
 
-    public void save() {
+    public synchronized void save() {
         try {
             Files.createDirectories(file.getParent());
             Files.writeString(file, GSON.toJson(ages));
@@ -75,12 +75,12 @@ public class FilesAges {
         }
     }
 
-    public void touch(String key) {
+    public synchronized void touch(String key) {
         ages.put(key, System.currentTimeMillis());
         save();
     }
 
-    public long ageMillis(String key) {
+    public synchronized long ageMillis(String key) {
         Long time = ages.get(key);
         if (time == null) return Long.MAX_VALUE;
         return System.currentTimeMillis() - time;
@@ -91,15 +91,15 @@ public class FilesAges {
     }
 
     public boolean isExpired(String key, long maxAgeMillis) {
-        return ageMillis(key) > maxAgeMillis;
+        return maxAgeMillis != Long.MAX_VALUE && ageMillis(key) > maxAgeMillis;
     }
 
-    public void remove(String key) {
+    public synchronized void remove(String key) {
         ages.remove(key);
         save();
     }
 
-    public boolean contains(String key) {
+    public synchronized boolean contains(String key) {
         return ages.containsKey(key);
     }
 }
