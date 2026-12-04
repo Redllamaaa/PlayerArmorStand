@@ -1,7 +1,7 @@
 package com.danrus.pas.commands;
 
 import com.danrus.pas.api.data.DataHolder;
-import com.danrus.pas.api.data.DataRepository;
+import com.danrus.pas.impl.data.common.AbstractDataRepository;
 import com.danrus.pas.api.info.NameInfo;
 import com.danrus.pas.api.info.NameInfoPattern;
 import com.danrus.pas.impl.holder.CapeData;
@@ -27,7 +27,7 @@ public abstract class NameInfoPatternArgumentType<T extends DataHolder> implemen
     public static NameInfoPatternArgumentType<SkinData> forSkin() {
         return new NameInfoPatternArgumentType<>() {
             @Override
-            DataRepository<SkinData> getDataRepository() {
+            AbstractDataRepository<SkinData> getDataRepository() {
                 return PasManager.getInstance().getSkinDataManager();
             }
         };
@@ -36,7 +36,7 @@ public abstract class NameInfoPatternArgumentType<T extends DataHolder> implemen
     public static NameInfoPatternArgumentType<CapeData> forCape() {
         return new NameInfoPatternArgumentType<>() {
             @Override
-            DataRepository<CapeData> getDataRepository() {
+            AbstractDataRepository<CapeData> getDataRepository() {
                 return PasManager.getInstance().getCapeDataManager();
             }
         };
@@ -67,5 +67,5 @@ public abstract class NameInfoPatternArgumentType<T extends DataHolder> implemen
         return builder.buildFuture();
     }
 
-    abstract DataRepository<T> getDataRepository();
+    abstract AbstractDataRepository<T> getDataRepository();
 }

@@ -20,7 +20,6 @@ val minecraft = property("deps.minecraft") as String
 val loader: String = name.split("-")[1]
 val loaderInitials: String = when (loader) {
     "fabric" -> "FBR"
-    "neoforge" -> "NFG"
     else -> throw IllegalArgumentException("Unknown loader: $loader")
 }
 
@@ -79,25 +78,6 @@ modstitch {
             runConfigs.all {
                 ideConfigGenerated(environment == "client")
                 runDir("../../run")
-            }
-        }
-    }
-
-    // ModDevGradle (NeoForge, Forge, Forgelike)
-    moddevgradle {
-        prop("deps.forge") { forgeVersion = it }
-        prop("deps.neoforge") { neoForgeVersion = it }
-
-        // Configures client and server runs for MDG, it is not done by default
-        defaultRuns(server = false)
-
-        // If you want to use the legacy MDG, you can use the following line:
-
-        // This block configures the `neoforge` extension that MDG exposes by default,
-        // you can configure MDG like normal from here
-        configureNeoForge {
-            runs.all {
-                gameDirectory = layout.projectDirectory.dir("../../run")
             }
         }
     }

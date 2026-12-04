@@ -209,41 +209,18 @@ public record NameInfo(
             this.lolmeme = src.lolmeme();
         }
 
-        // Read methods mirroring NameInfo
         @SuppressWarnings("unchecked")
         public <T extends RenameFeature> T getFeature(Class<T> featureClass) {
             return (T) features.get(featureClass);
         }
 
-        public String getDesiredProvider() {
-            SkinProviderFeature f = getFeature(SkinProviderFeature.class);
-            return f != null ? f.getProvider() : "M";
-        }
-
-        public boolean isSlim() {
-            SlimFeature f = getFeature(SlimFeature.class);
-            return f != null && f.isSlim();
-        }
-
-        public boolean hasCape() {
-            CapeFeature f = getFeature(CapeFeature.class);
-            return f != null && f.isEnabled();
-        }
-
-        public int overlayBlend() {
-            OverlayFeature f = getFeature(OverlayFeature.class);
-            return f != null ? f.getBlend() : 100;
-        }
-
-        public String overlayTexture() {
-            OverlayFeature f = getFeature(OverlayFeature.class);
-            return f != null ? f.getTexture() : "";
-        }
-
-        public String capeProvider() {
-            CapeFeature f = getFeature(CapeFeature.class);
-            return f != null ? f.getProvider() : "";
-        }
+        // Read methods mirror NameInfo
+        public String getDesiredProvider() { return build().getDesiredProvider(); }
+        public boolean isSlim() { return build().isSlim(); }
+        public boolean hasCape() { return build().hasCape(); }
+        public int overlayBlend() { return build().overlayBlend(); }
+        public String overlayTexture() { return build().overlayTexture(); }
+        public String capeProvider() { return build().capeProvider(); }
 
         public String compile() {
             return build().compile();

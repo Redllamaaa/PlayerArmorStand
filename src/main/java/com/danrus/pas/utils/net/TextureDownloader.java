@@ -2,7 +2,7 @@ package com.danrus.pas.utils.net;
 
 import com.danrus.pas.ModExecutor;
 import com.danrus.pas.PlayerArmorStandsClient;
-import com.danrus.pas.impl.data.common.AbstractDiskDataProvider;
+import com.danrus.pas.impl.data.common.DiskDataProvider;
 import com.danrus.pas.utils.texture.TextureUtils;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
@@ -74,7 +74,7 @@ public class TextureDownloader {
                     // Пытаемся сохранить в кэш
                     try {
                         Files.write(path, data);
-                        AbstractDiskDataProvider.AGES.touch(path.getFileName().toString());
+                        DiskDataProvider.AGES.touch(path.getFileName().toString());
                     } catch (IOException e) {
                         PlayerArmorStandsClient.LOGGER.error("Failed to save file dowloaded file {}", path, e);
                     }

@@ -5,15 +5,6 @@ import com.danrus.pas.PlayerArmorStandsClient;
 import java.util.Base64;
 
 public class EncodeUtils {
-    public static String encodeToBase64(String source) {
-        try {
-            return java.util.Base64.getEncoder().encodeToString(source.getBytes("UTF-8"));
-        } catch (java.io.UnsupportedEncodingException e) {
-            PlayerArmorStandsClient.LOGGER.warn("Failed to encode string to Base64: {}", source, e);
-            return null;
-        }
-    }
-
     public static String decodeBase64(String base64) {
         try {
             return new String(decodeBase64Bytes(base64), "UTF-8");

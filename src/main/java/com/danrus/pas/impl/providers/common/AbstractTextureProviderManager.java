@@ -2,6 +2,7 @@ package com.danrus.pas.impl.providers.common;
 
 import com.danrus.pas.api.DownloadStatus;
 import com.danrus.pas.api.data.*;
+import com.danrus.pas.impl.data.common.AbstractDataRepository;
 import com.danrus.pas.api.info.NameInfo;
 import com.danrus.pas.api.reg.InfoTranslators;
 import com.danrus.pas.managers.PasManager;
@@ -14,7 +15,7 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-public abstract class AbstractTextureProviderManager<T extends DataHolder> implements TextureProvidersManager {
+public abstract class AbstractTextureProviderManager<T extends DataHolder> {
 
     private final Logger LOGGER = LoggerFactory.getLogger(this.getName());
 
@@ -32,12 +33,6 @@ public abstract class AbstractTextureProviderManager<T extends DataHolder> imple
             this.prepareProviders();
         }
     }
-    @Override
-    public void addProvider(TextureProvider provider) {
-        addProvider(provider, 0);
-    }
-
-    @Override
     public void addProvider(TextureProvider provider, int priority) {
         providers
                 .computeIfAbsent(provider.getLiteral(), k -> new ArrayList<>())
@@ -51,7 +46,6 @@ public abstract class AbstractTextureProviderManager<T extends DataHolder> imple
         }
     }
 
-    @Override
     public void download(NameInfo info) {
         if (info.base().isEmpty()) {
             LOGGER.warn("{}: Invalid input {}", getClass().getSimpleName(), info.base());
@@ -177,7 +171,7 @@ public abstract class AbstractTextureProviderManager<T extends DataHolder> imple
     protected abstract String getName();
     protected abstract String getDefaultLiteral();
     protected abstract String getExcludeLiterals();
-    protected abstract DataRepository<T> getDataManager();
+    protected abstract AbstractDataRepository<T> getDataManager();
     protected abstract boolean registerAsExistingProvider();
 
     private record PrioritizedProvider(TextureProvider provider, int priority) {}

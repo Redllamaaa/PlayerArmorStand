@@ -1,7 +1,7 @@
 package com.danrus.pas.impl.providers.cape;
 
 import com.danrus.pas.api.data.DataHolder;
-import com.danrus.pas.api.data.DataRepository;
+import com.danrus.pas.impl.data.common.AbstractDataRepository;
 import com.danrus.pas.api.info.NameInfo;
 import com.danrus.pas.impl.features.CapeFeature;
 import com.danrus.pas.impl.holder.CapeData;
@@ -25,7 +25,7 @@ public class NamemcCapeProvider extends AbstractNamemcProvider<CapeData> {
     protected boolean shouldRemap() { return false; }
 
     @Override
-    protected DataRepository<CapeData> getDataManager() {
+    protected AbstractDataRepository<CapeData> getDataManager() {
         return PasManager.getInstance().getCapeDataManager();
     }
 

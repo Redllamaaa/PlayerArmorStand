@@ -18,6 +18,5 @@ public interface DataProvider<T extends DataHolder> {
     void store(NameInfo info, T data);
     void invalidateData(NameInfoLike info);
     String getName();
-    DataType getDataType();
     default void clearCache() {}
 }

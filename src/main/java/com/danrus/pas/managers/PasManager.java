@@ -3,8 +3,8 @@ package com.danrus.pas.managers;
 import com.danrus.pas.PlayerArmorStandsClient;
 import com.danrus.pas.api.*;
 import com.danrus.pas.api.data.DataHolder;
-import com.danrus.pas.api.data.DataRepository;
-import com.danrus.pas.api.data.TextureProvidersManager;
+import com.danrus.pas.impl.data.common.AbstractDataRepository;
+import com.danrus.pas.impl.providers.common.AbstractTextureProviderManager;
 import com.danrus.pas.api.info.NameInfo;
 import com.danrus.pas.api.info.NameInfoLike;
 import com.danrus.pas.impl.holder.AbstractPasHolder;
@@ -51,11 +51,6 @@ public class PasManager {
         return TextureUtils.getOverlayedTexture(info, SkinData.class);
     }
 
-    public Identifier getCapeWithOverlayTexture(NameInfo info) {
-        if (info.isEmpty()) return CapeData.DEFAULT_TEXTURE;
-        return TextureUtils.getOverlayedTexture(info, CapeData.class);
-    }
-
     public Identifier getSkinTexture(NameInfo info) {
         Optional<SkinData> data = skinDataRepository.getData(info);
         return data.map(AbstractPasHolder::getTexture).orElse(SkinData.DEFAULT_TEXTURE);
@@ -68,10 +63,6 @@ public class PasManager {
 
     public Optional<SkinData> findSkinData(NameInfoLike info) {
         return getSkinDataManager().findFirst(info);
-    }
-
-    public Optional<CapeData> findCapeData(NameInfoLike info) {
-        return getCapeDataManager().findFirst(info);
     }
 
     public void dropCache() {
@@ -93,7 +84,7 @@ public class PasManager {
         }
     }
 
-    private <T extends DataHolder> void reloadDataLike(NameInfoLike infoLike, DataRepository<T> repository, TextureProvidersManager provider, String type) {
+    private <T extends DataHolder> void reloadDataLike(NameInfoLike infoLike, AbstractDataRepository<T> repository, AbstractTextureProviderManager<?> provider, String type) {
         Map<NameInfo, T> dataCollection = repository.findAll(infoLike);
         repository.deleteAllOf(infoLike);
         dataCollection.forEach((info, data) -> {
@@ -119,11 +110,11 @@ public class PasManager {
         reloadIf(capeDataRepository, capeProviderManager, "cape", data -> true);
     }
 
-    private <T extends DataHolder> void reloadFailed(DataRepository<T> repository, TextureProvidersManager provider, String type) {
+    private <T extends DataHolder> void reloadFailed(AbstractDataRepository<T> repository, AbstractTextureProviderManager<?> provider, String type) {
         reloadIf(repository, provider, type, data -> data.compareAndSetStatus(DownloadStatus.FAILED, DownloadStatus.NOT_STARTED));
     }
 
-    private  <T extends DataHolder> void reloadIf(DataRepository<T> repository, TextureProvidersManager provider, String type, Predicate<T> condition) {
+    private  <T extends DataHolder> void reloadIf(AbstractDataRepository<T> repository, AbstractTextureProviderManager<?> provider, String type, Predicate<T> condition) {
         repository.getSources().forEach((key, source) -> {
             source.getAll().forEach((info, data) -> {
                 if (condition.test(data)) {
@@ -145,19 +136,19 @@ public class PasManager {
         return INSTANCE;
     }
 
-    public DataRepository<SkinData> getSkinDataManager() {
+    public AbstractDataRepository<SkinData> getSkinDataManager() {
         return skinDataRepository;
     }
 
-    public DataRepository<CapeData> getCapeDataManager() {
+    public AbstractDataRepository<CapeData> getCapeDataManager() {
         return capeDataRepository;
     }
 
-    public TextureProvidersManager getSkinProviderManager() {
+    public AbstractTextureProviderManager<?> getSkinProviderManager() {
         return skinProviderManager;
     }
 
-    public TextureProvidersManager getCapeProviderManager() {
+    public AbstractTextureProviderManager<?> getCapeProviderManager() {
         return capeProviderManager;
     }
 

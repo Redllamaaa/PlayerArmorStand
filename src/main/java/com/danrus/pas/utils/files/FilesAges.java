@@ -26,14 +26,6 @@ public class FilesAges {
     }
 
 
-    public static int millisFromSeconds(int seconds) {
-        return seconds * 1000;
-    }
-
-    public static int millisFromMinutes(int minutes) {
-        return minutes * 60 * 1000;
-    }
-
     public static int millisFromHours(int hours) {
         return hours * 60 * 60 * 1000;
     }
@@ -84,10 +76,6 @@ public class FilesAges {
         Long time = ages.get(key);
         if (time == null) return Long.MAX_VALUE;
         return System.currentTimeMillis() - time;
-    }
-
-    public long ageSeconds(String key) {
-        return ageMillis(key) / 1000;
     }
 
     public boolean isExpired(String key, long maxAgeMillis) {

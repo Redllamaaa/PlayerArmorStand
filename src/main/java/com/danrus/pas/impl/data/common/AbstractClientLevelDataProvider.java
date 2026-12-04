@@ -3,7 +3,7 @@ package com.danrus.pas.impl.data.common;
 import com.danrus.pas.api.*;
 import com.danrus.pas.api.data.DataHolder;
 import com.danrus.pas.api.data.DataProvider;
-import com.danrus.pas.api.data.DataRepository;
+import com.danrus.pas.impl.data.common.AbstractDataRepository;
 import com.danrus.pas.api.info.NameInfo;
 import com.danrus.pas.api.info.NameInfoLike;
 import com.danrus.pas.api.info.NameInfoPattern;
@@ -120,5 +120,5 @@ public abstract class AbstractClientLevelDataProvider<T extends DataHolder> impl
     @Nullable
     protected abstract Identifier getTexture(AbstractClientPlayer player);
     protected abstract T createDataHolder();
-    protected abstract DataRepository<T> getDataManager();
+    protected abstract AbstractDataRepository<T> getDataManager();
 }

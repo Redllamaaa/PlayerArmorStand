@@ -3,11 +3,11 @@ package com.danrus.pas.impl.providers;
 import com.danrus.pas.PlayerArmorStandsClient;
 import com.danrus.pas.api.DownloadStatus;
 import com.danrus.pas.api.data.DataHolder;
-import com.danrus.pas.api.data.DataRepository;
+import com.danrus.pas.impl.data.common.AbstractDataRepository;
 import com.danrus.pas.api.info.NameInfo;
 import com.danrus.pas.api.data.TextureProvider;
 import com.danrus.pas.api.reg.InfoTranslators;
-import com.danrus.pas.impl.data.common.AbstractDiskDataProvider;
+import com.danrus.pas.impl.data.common.DiskDataProvider;
 import com.danrus.pas.impl.features.CapeFeature;
 import com.danrus.pas.impl.features.SkinProviderFeature;
 import com.danrus.pas.impl.holder.CapeData;
@@ -210,7 +210,7 @@ public class MojangProvider implements TextureProvider {
             Supplier<Boolean> cancelPredicate,
             Class<T> dataClass,
             Supplier<T> dataFactory,
-            DataRepository<T> repository,
+            AbstractDataRepository<T> repository,
             String name,
             boolean remap
     ) {
@@ -229,7 +229,7 @@ public class MojangProvider implements TextureProvider {
                 .toIdentifier(dataClass, info);
         String fileName = InfoTranslators.getInstance()
                 .toFileName(dataClass, info);
-        Path filePath = AbstractDiskDataProvider.CACHE_PATH.resolve(fileName + ".png");
+        Path filePath = DiskDataProvider.CACHE_PATH.resolve(fileName + ".png");
 
         return TextureDownloader.downloadAndRegister(capeLocation, filePath, texture.url, remap)
                 .thenAccept(textureId -> {

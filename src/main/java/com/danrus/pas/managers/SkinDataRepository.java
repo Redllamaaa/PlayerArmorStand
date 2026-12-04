@@ -1,7 +1,6 @@
 package com.danrus.pas.managers;
 
-import com.danrus.pas.api.data.DataType;
-import com.danrus.pas.api.data.TextureProvidersManager;
+import com.danrus.pas.impl.providers.common.AbstractTextureProviderManager;
 import com.danrus.pas.api.info.NameInfo;
 import com.danrus.pas.impl.data.common.AbstractDataRepository;
 import com.danrus.pas.impl.data.common.DiskDataProvider;
@@ -14,11 +13,11 @@ public class SkinDataRepository extends AbstractDataRepository<SkinData> {
     protected void prepareSources() {
         addSource(new ClientLevelSkinData(), 0);
         addSource(new DiskDataProvider<>(
-                "mojang_skin", DataType.SKIN, SkinData.class,
+                "mojang_skin", SkinData.class,
                 SkinData::new, () -> PasManager.getInstance().getSkinDataManager(),
                 true, null));
         addSource(new DiskDataProvider<>(
-                "namemc", DataType.SKIN, SkinData.class,
+                "namemc", SkinData.class,
                 SkinData::new, () -> PasManager.getInstance().getSkinDataManager(),
                 true, null));
         addSource(new FileTextureSkinData(), 999);
@@ -30,7 +29,7 @@ public class SkinDataRepository extends AbstractDataRepository<SkinData> {
     }
 
     @Override
-    protected TextureProvidersManager getTextureProvidersManager() {
+    protected AbstractTextureProviderManager<?> getTextureProvidersManager() {
         return PasManager.getInstance().getSkinProviderManager();
     }
 }

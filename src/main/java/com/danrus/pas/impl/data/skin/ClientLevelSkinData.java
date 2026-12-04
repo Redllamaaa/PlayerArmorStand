@@ -1,7 +1,6 @@
 package com.danrus.pas.impl.data.skin;
 
-import com.danrus.pas.api.data.DataRepository;
-import com.danrus.pas.api.data.DataType;
+import com.danrus.pas.impl.data.common.AbstractDataRepository;
 import com.danrus.pas.impl.data.common.AbstractClientLevelDataProvider;
 import com.danrus.pas.impl.holder.SkinData;
 import com.danrus.pas.managers.PasManager;
@@ -23,12 +22,7 @@ public class ClientLevelSkinData extends AbstractClientLevelDataProvider<SkinDat
     }
 
     @Override
-    protected DataRepository<SkinData> getDataManager() {
+    protected AbstractDataRepository<SkinData> getDataManager() {
         return PasManager.getInstance().getSkinDataManager();
-    }
-
-    @Override
-    public DataType getDataType() {
-        return DataType.SKIN;
     }
 }

@@ -18,7 +18,7 @@ import net.minecraft.resources.Identifier;
 import java.nio.file.Path;
 import java.util.concurrent.CompletableFuture;
 
-import static com.danrus.pas.impl.data.common.AbstractDiskDataProvider.CACHE_PATH;
+import static com.danrus.pas.impl.data.common.DiskDataProvider.CACHE_PATH;
 
 public class MinecraftCapesTextureProvider implements TextureProvider{
 

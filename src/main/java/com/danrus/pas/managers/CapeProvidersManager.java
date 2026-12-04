@@ -1,7 +1,7 @@
 package com.danrus.pas.managers;
 
 import com.danrus.pas.api.data.DataHolder;
-import com.danrus.pas.api.data.DataRepository;
+import com.danrus.pas.impl.data.common.AbstractDataRepository;
 import com.danrus.pas.api.info.NameInfo;
 import com.danrus.pas.impl.features.CapeFeature;
 import com.danrus.pas.impl.holder.CapeData;
@@ -17,7 +17,7 @@ public class CapeProvidersManager extends AbstractTextureProviderManager<CapeDat
 
     @Override
     protected void prepareProviders() {
-        this.addProvider(MojangProvider.getInstance());
+        this.addProvider(MojangProvider.getInstance(), 0);
         this.addProvider(new MinecraftCapesTextureProvider(), 2);
         this.addProvider(new NamemcCapeProvider(), 1);
     }
@@ -43,7 +43,7 @@ public class CapeProvidersManager extends AbstractTextureProviderManager<CapeDat
     }
 
     @Override
-    protected DataRepository<CapeData> getDataManager() {
+    protected AbstractDataRepository<CapeData> getDataManager() {
         return PasManager.getInstance().getCapeDataManager();
     }
 

@@ -1,7 +1,7 @@
 package com.danrus.pas.managers;
 
 import com.danrus.pas.api.data.DataHolder;
-import com.danrus.pas.api.data.DataRepository;
+import com.danrus.pas.impl.data.common.AbstractDataRepository;
 import com.danrus.pas.api.info.NameInfo;
 import com.danrus.pas.impl.features.SkinProviderFeature;
 import com.danrus.pas.impl.holder.SkinData;
@@ -16,7 +16,7 @@ public class SkinProvidersManager extends AbstractTextureProviderManager<SkinDat
 
     @Override
     protected void prepareProviders() {
-        this.addProvider(MojangProvider.getInstance());
+        this.addProvider(MojangProvider.getInstance(), 0);
         this.addProvider(new NamemcSkinProvider(), 1);
     }
 
@@ -41,7 +41,7 @@ public class SkinProvidersManager extends AbstractTextureProviderManager<SkinDat
     }
 
     @Override
-    protected DataRepository<SkinData> getDataManager() {
+    protected AbstractDataRepository<SkinData> getDataManager() {
         return PasManager.getInstance().getSkinDataManager();
     }
 

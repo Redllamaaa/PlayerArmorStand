@@ -3,11 +3,11 @@ package com.danrus.pas.impl.providers.common;
 import com.danrus.pas.PlayerArmorStandsClient;
 import com.danrus.pas.api.*;
 import com.danrus.pas.api.data.DataHolder;
-import com.danrus.pas.api.data.DataRepository;
+import com.danrus.pas.impl.data.common.AbstractDataRepository;
 import com.danrus.pas.api.data.TextureProvider;
 import com.danrus.pas.api.info.NameInfo;
 import com.danrus.pas.api.reg.InfoTranslators;
-import com.danrus.pas.impl.data.common.AbstractDiskDataProvider;
+import com.danrus.pas.impl.data.common.DiskDataProvider;
 import com.danrus.pas.managers.OverlayMessageManger;
 import com.danrus.pas.utils.net.TextureDownloader;
 import net.minecraft.resources.Identifier;
@@ -66,13 +66,13 @@ public abstract class AbstractNamemcProvider<T extends DataHolder> implements Te
         }
         Identifier location = InfoTranslators.getInstance().toIdentifier(getDataHolderClass(), info);
         String fileName = InfoTranslators.getInstance().toFileName(getDataHolderClass(), info);
-        Path filePath = AbstractDiskDataProvider.CACHE_PATH.resolve(fileName + ".png");
+        Path filePath = DiskDataProvider.CACHE_PATH.resolve(fileName + ".png");
         return TextureDownloader.downloadAndRegister(location, filePath, "https://s.namemc.com/i/" + namemcId + ".png", shouldRemap());
     }
 
     protected abstract Class<? extends DataHolder> getDataHolderClass();
     protected abstract String getNamemcId(NameInfo info);
     protected abstract boolean shouldRemap();
-    protected abstract DataRepository<T> getDataManager();
+    protected abstract AbstractDataRepository<T> getDataManager();
     protected abstract T createDataHolder();
 }

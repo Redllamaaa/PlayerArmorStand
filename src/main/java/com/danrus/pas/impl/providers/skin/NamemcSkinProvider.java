@@ -1,7 +1,7 @@
 package com.danrus.pas.impl.providers.skin;
 
 import com.danrus.pas.api.data.DataHolder;
-import com.danrus.pas.api.data.DataRepository;
+import com.danrus.pas.impl.data.common.AbstractDataRepository;
 import com.danrus.pas.api.info.NameInfo;
 import com.danrus.pas.impl.holder.SkinData;
 import com.danrus.pas.impl.providers.common.AbstractNamemcProvider;
@@ -18,7 +18,7 @@ public class NamemcSkinProvider extends AbstractNamemcProvider<SkinData> {
     protected boolean shouldRemap() { return true; }
 
     @Override
-    protected DataRepository<SkinData> getDataManager() {
+    protected AbstractDataRepository<SkinData> getDataManager() {
         return PasManager.getInstance().getSkinDataManager();
     }
 

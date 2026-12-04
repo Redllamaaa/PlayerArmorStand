@@ -1,8 +1,7 @@
 package com.danrus.pas.managers;
 
-import com.danrus.pas.api.data.DataType;
 import com.danrus.pas.api.info.NameInfo;
-import com.danrus.pas.api.data.TextureProvidersManager;
+import com.danrus.pas.impl.providers.common.AbstractTextureProviderManager;
 import com.danrus.pas.impl.data.cape.ClientLevelCapeData;
 import com.danrus.pas.impl.data.common.AbstractDataRepository;
 import com.danrus.pas.impl.data.common.DiskDataProvider;
@@ -15,16 +14,16 @@ public class CapeDataRepository extends AbstractDataRepository<CapeData> {
     protected void prepareSources() {
         addSource(new ClientLevelCapeData(), 0);
         addSource(new DiskDataProvider<>(
-                "mojang_cape", DataType.CAPE, CapeData.class,
+                "mojang_cape", CapeData.class,
                 CapeData::new, () -> PasManager.getInstance().getCapeDataManager(),
                 false,
                 info -> "M".equals(info.getFeature(CapeFeature.class).getProvider())));
         addSource(new DiskDataProvider<>(
-                "namemc_cape", DataType.CAPE, CapeData.class,
+                "namemc_cape", CapeData.class,
                 CapeData::new, () -> PasManager.getInstance().getCapeDataManager(),
                 false, null));
         addSource(new DiskDataProvider<>(
-                "mccapes", DataType.CAPE, CapeData.class,
+                "mccapes", CapeData.class,
                 CapeData::new, () -> PasManager.getInstance().getCapeDataManager(),
                 false, null));
     }
@@ -35,7 +34,7 @@ public class CapeDataRepository extends AbstractDataRepository<CapeData> {
     }
 
     @Override
-    protected TextureProvidersManager getTextureProvidersManager() {
+    protected AbstractTextureProviderManager<?> getTextureProvidersManager() {
         return PasManager.getInstance().getCapeProviderManager();
     }
 }

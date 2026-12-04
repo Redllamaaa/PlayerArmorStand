@@ -23,13 +23,4 @@ public class ModExecutor {
             DOWNLOAD_EXECUTOR.submit(runnable);
         }
     }
-
-    public static void stop() {
-        MAIN_EXECUTOR.shutdown();
-        DOWNLOAD_EXECUTOR.shutdown();
-    }
-
-    public static CompletableFuture<Void> execute(Runnable runnable) {
-        return CompletableFuture.runAsync(runnable, MAIN_EXECUTOR);
-    }
 }

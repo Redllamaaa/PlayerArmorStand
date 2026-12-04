@@ -22,9 +22,4 @@ public class FeatureRegistry {
     }
 
     public List<RenameFeature> getOrderedDefaults() { return ordered; }
-
-    @SuppressWarnings("unchecked")
-    public <T extends RenameFeature> T getDefault(Class<T> cls) {
-        return (T) defaults.get(cls);
-    }
 }

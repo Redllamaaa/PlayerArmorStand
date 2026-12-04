@@ -1,7 +1,6 @@
 package com.danrus.pas.impl.data.cape;
 
-import com.danrus.pas.api.data.DataRepository;
-import com.danrus.pas.api.data.DataType;
+import com.danrus.pas.impl.data.common.AbstractDataRepository;
 import com.danrus.pas.impl.data.common.AbstractClientLevelDataProvider;
 import com.danrus.pas.impl.holder.CapeData;
 import com.danrus.pas.managers.PasManager;
@@ -23,12 +22,7 @@ public class ClientLevelCapeData extends AbstractClientLevelDataProvider<CapeDat
     }
 
     @Override
-    protected DataRepository<CapeData> getDataManager() {
+    protected AbstractDataRepository<CapeData> getDataManager() {
         return PasManager.getInstance().getCapeDataManager();
-    }
-
-    @Override
-    public DataType getDataType() {
-        return DataType.CAPE;
     }
 }

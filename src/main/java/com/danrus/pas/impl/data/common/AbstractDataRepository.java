@@ -3,10 +3,10 @@ package com.danrus.pas.impl.data.common;
 import com.danrus.pas.PlayerArmorStandsClient;
 import com.danrus.pas.api.*;
 import com.danrus.pas.api.data.*;
+import com.danrus.pas.impl.providers.common.AbstractTextureProviderManager;
 import com.danrus.pas.api.info.NameInfo;
 import com.danrus.pas.api.info.NameInfoLike;
 import com.danrus.pas.utils.info.NameInfoMap;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -14,7 +14,7 @@ import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
-public abstract class AbstractDataRepository<T extends DataHolder> implements DataRepository<T> {
+public abstract class AbstractDataRepository<T extends DataHolder> {
 
     private final List<DataProvider<T>> sources = new CopyOnWriteArrayList<>();
     private final NameInfoMap<T> cached = new NameInfoMap<>(new ConcurrentHashMap<>());
@@ -30,12 +30,10 @@ public abstract class AbstractDataRepository<T extends DataHolder> implements Da
         sources.forEach(DataProvider::clearCache);
     }
 
-    @Override
     public void addSource(DataProvider<T> source) {
         sources.add(source);
     }
 
-    @Override
     public void addSource(DataProvider<T> source, int priority) {
         if (priority < 0) {
             throw new IllegalArgumentException("Priority cannot be negative");
@@ -47,7 +45,6 @@ public abstract class AbstractDataRepository<T extends DataHolder> implements Da
         }
     }
 
-    @Override
     public Optional<T> getData(NameInfo info) {
         if (info.isEmpty()) return Optional.of(DEFAULT);
         T cachedData = cached.get(info);
@@ -68,7 +65,6 @@ public abstract class AbstractDataRepository<T extends DataHolder> implements Da
         return Optional.of(placeholder);
     }
 
-    @Override
     public Optional<T> findFirst(NameInfoLike info) {
         var entry = cached.findFirst(info);
         return entry
@@ -76,12 +72,10 @@ public abstract class AbstractDataRepository<T extends DataHolder> implements Da
                 .or(() -> getFrom(dataProvider -> dataProvider.findFirst(info)));
     }
 
-    @Override
     public Map<NameInfo, T> findAll(NameInfoLike infoLike) {
         return cached.findAll(infoLike);
     }
 
-    @Override
     public Optional<T> peek(NameInfo info) {
         Optional<T> cachedVal = cached.findFirst(info).map(Map.Entry::getValue);
         if (cachedVal.isPresent()) return cachedVal;
@@ -94,7 +88,6 @@ public abstract class AbstractDataRepository<T extends DataHolder> implements Da
         return Optional.empty();
     }
 
-    @Override
     public boolean cancelRedownload(NameInfo info) {
         for (var source : sources) {
             if (source.cancelRedownload(info)) return true;
@@ -112,13 +105,11 @@ public abstract class AbstractDataRepository<T extends DataHolder> implements Da
         return Optional.empty();
     }
 
-    @Override
     public void store(NameInfo info, T data) {
         cached.put(info, data);
         sources.forEach(source -> source.store(info, data));
     }
 
-    @Override
     public void invalidateData(NameInfoLike infoLike) {
         cached.findAll(infoLike).keySet().forEach(info -> {
             cached.put(info, createFailed());
@@ -126,16 +117,6 @@ public abstract class AbstractDataRepository<T extends DataHolder> implements Da
         });
     }
 
-    @Override
-    @Nullable
-    public DataProvider<T> getSource(String key) {
-        return sources.stream()
-                .filter(source -> source.getName().equals(key))
-                .findFirst()
-                .orElse(null);
-    }
-
-    @Override
     public void deleteAllOf(NameInfoLike info) {
         cached.deleteAll(info);
         sources.forEach(source -> {
@@ -145,7 +126,6 @@ public abstract class AbstractDataRepository<T extends DataHolder> implements Da
         });
     }
 
-    @Override
     public Map<String, DataProvider<T>> getSources() {
         return sources.stream()
                 .collect(Collectors.toMap(
@@ -156,7 +136,6 @@ public abstract class AbstractDataRepository<T extends DataHolder> implements Da
                 ));
     }
 
-    @Override
     public Set<NameInfo> allNames() {
         Set<NameInfo> keys = new HashSet<>();
         getSources().values().forEach(prvd -> keys.addAll(prvd.getAll().keySet()));
@@ -171,5 +150,5 @@ public abstract class AbstractDataRepository<T extends DataHolder> implements Da
 
     protected abstract void prepareSources();
     protected abstract T createData();
-    protected abstract TextureProvidersManager getTextureProvidersManager();
+    protected abstract AbstractTextureProviderManager<?> getTextureProvidersManager();
 }
