@@ -33,6 +33,7 @@ public class PlayerArmorStandsClient {
         features.register(new SkinProviderFeature("M"));
         features.register(new SlimFeature(false));
         features.register(new DisplayNameFeature(false, ""));
+        features.register(new DisabledFeature(false));
 
         InfoTranslators translator = InfoTranslators.getInstance();
         translator.register(SkinData.class, new NamemcSkinTranslator());

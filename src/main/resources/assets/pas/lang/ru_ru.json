@@ -82,6 +82,8 @@
 
   "pas.menu.tab.overlay.display_name": "Отображаемое имя",
   "pas.menu.tab.overlay.display_name.tooltip": "Имя из поля ниже будет отображаться вмето имени игрока. Чтобы применить имя, вы должны нажать enter",
+  "pas.menu.tab.overlay.player_skin": "Скин игрока",
+  "pas.menu.tab.overlay.player_skin.tooltip": "Выключите, чтобы стойка осталась обычной, а имя использовалось только как табличка",
 
   "pas.rp.3d_items_with_head": "[PAS] 3D предмет с головой игрока",
   "pas.rp.3d_items_with_head.desc": "Модель предмета с динамической головой для мода Player Armor Stands",

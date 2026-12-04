@@ -46,6 +46,8 @@ public abstract class AbstractDataRepository<T extends DataHolder> {
     }
 
     public Optional<T> getData(NameInfo info) {
+        // No data means every renderer falls back to the vanilla armor stand.
+        if (info.isDisabled()) return Optional.empty();
         if (info.isEmpty()) return Optional.of(DEFAULT);
         T cachedData = cached.get(info);
         if (cachedData != null) return Optional.of(cachedData);
@@ -66,6 +68,7 @@ public abstract class AbstractDataRepository<T extends DataHolder> {
     }
 
     public Optional<T> findFirst(NameInfoLike info) {
+        if (info instanceof NameInfo nameInfo && nameInfo.isDisabled()) return Optional.empty();
         var entry = cached.findFirst(info);
         return entry
                 .map(Map.Entry::getValue)

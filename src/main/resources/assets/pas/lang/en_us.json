@@ -82,6 +82,8 @@
 
   "pas.menu.tab.overlay.display_name": "Display Name",
   "pas.menu.tab.overlay.display_name.tooltip": "Name from box below will be displayed instead player name. To apply name, you should press enter",
+  "pas.menu.tab.overlay.player_skin": "Player Skin",
+  "pas.menu.tab.overlay.player_skin.tooltip": "Turn off to keep this armor stand vanilla and use its name only as a name tag",
 
   "pas.rp.3d_items_with_head": "[PAS] 3D items with player heads",
   "pas.rp.3d_items_with_head.desc": "Item model with dynamic head for Player Armor Stands mod",

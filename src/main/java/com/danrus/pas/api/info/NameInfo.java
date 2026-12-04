@@ -4,6 +4,7 @@ import com.danrus.pas.PlayerArmorStandsClient;
 import com.danrus.pas.api.reg.FeatureRegistry;
 import com.danrus.pas.config.PasConfig;
 import com.danrus.pas.impl.features.CapeFeature;
+import com.danrus.pas.impl.features.DisabledFeature;
 import com.danrus.pas.impl.features.OverlayFeature;
 import com.danrus.pas.impl.features.SkinProviderFeature;
 import com.danrus.pas.impl.features.SlimFeature;
@@ -180,6 +181,11 @@ public record NameInfo(
         return feature != null && feature.isEnabled();
     }
 
+    public boolean isDisabled() {
+        DisabledFeature feature = getFeature(DisabledFeature.class);
+        return feature != null && feature.disabled();
+    }
+
     public int overlayBlend() {
         OverlayFeature feature = getFeature(OverlayFeature.class);
         return feature != null ? feature.getBlend() : 100;
@@ -221,6 +227,7 @@ public record NameInfo(
         public int overlayBlend() { return build().overlayBlend(); }
         public String overlayTexture() { return build().overlayTexture(); }
         public String capeProvider() { return build().capeProvider(); }
+        public boolean isDisabled() { return build().isDisabled(); }
 
         public String compile() {
             return build().compile();
@@ -286,6 +293,10 @@ public record NameInfo(
             String name = n == null ? "" : n;
             features.put(DisplayNameFeature.class, new DisplayNameFeature(!name.isEmpty(), name));
             return this;
+        }
+
+        public Builder setDisabled(boolean disabled) {
+            return addFeature(new DisabledFeature(disabled));
         }
 
         public Builder setVersion(int version) {

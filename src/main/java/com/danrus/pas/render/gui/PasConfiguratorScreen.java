@@ -312,6 +312,16 @@ public class PasConfiguratorScreen extends Screen {
             displayNameBox.setValue(displayNameFeature.getName());
         }
         TextWidget blockTextureBlendLabel = new TextWidget(0, 0, 100, 20, Component.translatable("pas.menu.tab.overlay.blend"));
+        TextWidget playerSkinLabel = new TextWidget(0, 0, 100, 20, Component.translatable("pas.menu.tab.overlay.player_skin")).setTooltip(Component.translatable("pas.menu.tab.overlay.player_skin.tooltip"));
+        ButtonWithIcon playerSkinButton = new ButtonWithIcon(0, 0, 120, 20,
+                info.isDisabled() ? NO_LOGO : YES_LOGO,
+                Component.translatable("pas.menu.tab.cape." + (info.isDisabled() ? "no" : "yes")),
+                button -> {
+                    info.setDisabled(!info.isDisabled());
+                    ((ButtonWithIcon) button).icon = info.isDisabled() ? NO_LOGO : YES_LOGO;
+                    button.setMessage(Component.translatable("pas.menu.tab.cape." + (info.isDisabled() ? "no" : "yes")));
+                    setEntityName(info.compile());
+                });
 
         Tab overlayTab = new Tab("overlay", (width, height) -> {
             blockTextureNameLabel.setPosition(Math.round(width / 2f + 2), Math.round(height / 2f - 87));
@@ -322,6 +332,8 @@ public class PasConfiguratorScreen extends Screen {
             displayNameLabel.setPosition(Math.round(width / 2f + 2), Math.round(height / 2f - 10));
             displayNameBox.setPosition(Math.round(width / 2f - 8), Math.round(height / 2f + 10));
             acceptDisplayNameButton.setPosition(Math.round(width / 2f + 92), Math.round(height / 2f + 10));
+            playerSkinLabel.setPosition(Math.round(width / 2f + 2), Math.round(height / 2f + 30));
+            playerSkinButton.setPosition(Math.round(width / 2f - 8), Math.round(height / 2f + 50));
         });
 
         overlayTab.addWidget(blockTextureNameLabel);
@@ -331,6 +343,9 @@ public class PasConfiguratorScreen extends Screen {
         overlayTab.addWidget(overlayBlendSlider);
         overlayTab.addWidget(displayNameLabel);
         overlayTab.addWidget(displayNameBox);
+        overlayTab.addWidget(acceptDisplayNameButton);
+        overlayTab.addWidget(playerSkinLabel);
+        overlayTab.addWidget(playerSkinButton);
 
 
         tabManager.addTab(skinTabButton, skinTab);
