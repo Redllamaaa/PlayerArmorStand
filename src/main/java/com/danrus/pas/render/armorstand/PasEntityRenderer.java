@@ -120,7 +120,7 @@ public class PasEntityRenderer extends LivingEntityRenderer<ArmorStand, ArmorSta
         if (!state.isInvisible && !state.isInvisibleToPlayer) {
             pasRenderer.submit(
                     data,
-                    PasManager.getInstance().getCapeDataManager().getData(state.info).orElse(null),
+                    state.info.hasCape() ? PasManager.getInstance().getCapeDataManager().getData(state.info).orElse(null) : null,
                     state.info,
                     collector,
                     new PasModelSettings(new PasModelPoseSettings(state), false, state.isBaby),

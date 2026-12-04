@@ -103,8 +103,8 @@ public class PasSpecialModelRenderer implements SpecialModelRenderer<ItemRenderD
     public @Nullable ItemRenderData extractArgument(ItemStack stack) {
         NameInfo info = NameInfo.parse(stack.getCustomName());
         var skin = PasManager.getInstance().getSkinDataManager().getData(info);
-        var cape = PasManager.getInstance().getCapeDataManager().getData(info);
-        return new ItemRenderData(skin.orElse(new SkinData()), cape.orElse(null), info);
+        CapeData cape = info.hasCape() ? PasManager.getInstance().getCapeDataManager().getData(info).orElse(null) : null;
+        return new ItemRenderData(skin.orElse(new SkinData()), cape, info);
     }
 
     public static record Unbaked(PasModelPoseSettings state) implements SpecialModelRenderer.Unbaked

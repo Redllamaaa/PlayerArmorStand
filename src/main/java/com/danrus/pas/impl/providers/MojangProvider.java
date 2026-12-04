@@ -95,13 +95,13 @@ public class MojangProvider implements TextureProvider {
         PlayerArmorStandsClient.LOGGER.info("MojangProvider: Downloading textures for " + info);
         OverlayMessageManger.getInstance().showDownloadMessage(info.base());
 
-        if (info.getFeature(SkinProviderFeature.class).getProvider().equals(getLiteral())) {
+        if (ownsSkin(info)) {
             SkinData skinData = new SkinData();
             skinData.setStatus(DownloadStatus.IN_PROGRESS);
             PasManager.getInstance().getSkinDataManager().store(info, skinData);
         }
 
-        if (info.getFeature(CapeFeature.class).getProvider().equals(getLiteral())) {
+        if (ownsCape(info)) {
             CapeData capeData = new CapeData();
             capeData.setStatus(DownloadStatus.IN_PROGRESS);
             PasManager.getInstance().getCapeDataManager().store(info, capeData);
@@ -252,18 +252,31 @@ public class MojangProvider implements TextureProvider {
     private void doFail(NameInfo info) {
         OverlayMessageManger.getInstance().showFailMessage(info.base());
 
-        SkinData skinData = new SkinData();
-        skinData.setStatus(DownloadStatus.FAILED);
-        PasManager.getInstance().getSkinDataManager().store(info, skinData);
+        // Only touch the data this provider owns: a NameMC skin must survive a failed Mojang cape lookup.
+        if (ownsSkin(info)) {
+            SkinData skinData = new SkinData();
+            skinData.setStatus(DownloadStatus.FAILED);
+            PasManager.getInstance().getSkinDataManager().store(info, skinData);
+        }
 
-        CapeData capeData = new CapeData();
-        capeData.setStatus(DownloadStatus.FAILED);
-        PasManager.getInstance().getCapeDataManager().store(info, capeData);
+        if (ownsCape(info)) {
+            CapeData capeData = new CapeData();
+            capeData.setStatus(DownloadStatus.FAILED);
+            PasManager.getInstance().getCapeDataManager().store(info, capeData);
+        }
     }
 
     private void invalidateAllData(NameInfo info) {
-        PasManager.getInstance().getSkinDataManager().invalidateData(info);
-        PasManager.getInstance().getCapeDataManager().invalidateData(info);
+        if (ownsSkin(info)) PasManager.getInstance().getSkinDataManager().invalidateData(info);
+        if (ownsCape(info)) PasManager.getInstance().getCapeDataManager().invalidateData(info);
+    }
+
+    private boolean ownsSkin(NameInfo info) {
+        return info.getFeature(SkinProviderFeature.class).getProvider().equals(getLiteral());
+    }
+
+    private boolean ownsCape(NameInfo info) {
+        return info.getFeature(CapeFeature.class).getProvider().equals(getLiteral());
     }
 
     // Inner classes
