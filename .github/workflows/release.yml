@@ -1,0 +1,49 @@
+name: Release
+
+on: push
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Require version bump
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if ! git cat-file -e "$BEFORE^{commit}"; then
+            echo "No previous commit to compare against; skipping."
+            exit 0
+          fi
+          old=$(git show "$BEFORE:gradle.properties" | grep '^mod.version=' || true)
+          new=$(grep '^mod.version=' gradle.properties)
+          if [ "$old" = "$new" ]; then
+            echo "::error::mod.version was not bumped ($new)"
+            exit 1
+          fi
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      # gradlew has no exec bit in this repo, hence sh
+      - run: sh ./gradlew :26.3-fabric:build
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v=$(grep '^mod.version=' gradle.properties | cut -d= -f2)
+          s=${GITHUB_SHA::7}
+          jar=$(find versions/26.3-fabric/build/libs -name '*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' ! -name '*-javadoc.jar')
+          gh release create "v$v-$s" $jar -R "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "v$v ($s)" --generate-notes
