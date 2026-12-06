@@ -35,8 +35,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      # gradlew has no exec bit in this repo, hence sh
-      - run: sh ./gradlew :26.3-fabric:build
+      - run: ./gradlew :26.3-fabric:build
 
       - name: Publish release
         env:
