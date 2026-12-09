@@ -18,9 +18,9 @@ public class DummyConfigScreen extends Screen {
     }
 
     @Override
-    //~ screen_render
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX(), mouseY = guiGraphics.mouseY(); float partialTick = guiGraphics.partialTicks();
+        super.extractRenderState(guiGraphics);
         Font font = Minecraft.getInstance().font;
         guiGraphics.centeredText(font, Component.translatable("pas.yacl_required.1"), width/2, height/2, Color.WHITE.getRGB());
         guiGraphics.centeredText(font, Component.translatable("pas.yacl_required.2"), width/2, height/2+font.lineHeight+2, Color.WHITE.getRGB());

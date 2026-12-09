@@ -31,7 +31,7 @@ public class EaAnvilScreenMixin {
             at = @At("TAIL")
     )
     private void pas$init(AnvilMenu menu, Inventory playerInventory, Component title, CallbackInfo ci){
-        configuratorButton.visible = false;
+        configuratorButton.setVisible(false);
     }
 
     @Inject(

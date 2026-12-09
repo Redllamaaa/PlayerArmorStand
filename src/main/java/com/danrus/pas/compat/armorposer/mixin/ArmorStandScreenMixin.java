@@ -2,7 +2,7 @@ package com.danrus.pas.compat.armorposer.mixin;
 
 //? if armorposer {
 
-import com.danrus.pas.render.gui.PasConfiguratorScreen;
+/*import com.danrus.pas.render.gui.PasConfiguratorScreen;
 import com.danrus.pas.impl.namer.ArmorPoserNamer;
 import com.mrbysco.armorposer.client.gui.ArmorStandScreen;
 import net.minecraft.client.Minecraft;
@@ -41,4 +41,4 @@ public abstract class ArmorStandScreenMixin extends Screen {
         addRenderableWidget(configuratorButton);
     }
 }
-//?}
+*///?}

@@ -15,9 +15,9 @@ import com.danrus.pas.utils.files.ImageIO;
 import com.danrus.pas.utils.mc.Id;
 import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.texture.AbstractTexture;
-import net.minecraft.client.renderer.texture.DynamicTexture;
-import net.minecraft.client.renderer.texture.SimpleTexture;
+import net.minecraft.client.renderer.texture.ExternalTextureProvider;
+import net.minecraft.client.renderer.texture.TextureContents;
+import net.minecraft.client.renderer.texture.TextureResources;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.Resource;
 import org.jetbrains.annotations.Nullable;
@@ -81,22 +81,17 @@ public final class TextureUtils {
 
         CompletableFuture<Identifier> future = new CompletableFuture<>();
         Minecraft.getInstance().execute(() -> {
-            DynamicTexture texture = null;
             try {
-                //? if <=1.21.4 {
-                /*texture = new DynamicTexture(image);
-                *///?} else {
-                texture = new DynamicTexture(identifier::toString, image);
-                //?}
-                Minecraft.getInstance().getTextureManager().register(identifier, texture);
+                // 26.4: textures are providers; the GPU copy is made here, the pixels are kept for copyNativeImage.
+                releaseNow(identifier);
+                TextureResources resources = TextureResources.from2dImage(identifier::toString, image);
+                PIXELS.put(identifier, image);
+                Minecraft.getInstance().getTextureManager().registerProvider(identifier, new ExternalTextureProvider(resources));
                 clearOverlayCacheFor(identifier);
                 future.complete(identifier);
             } catch (Exception e) {
-                if (texture != null) {
-                    texture.close();
-                } else {
-                    image.close();
-                }
+                PIXELS.remove(identifier);
+                image.close();
                 PlayerArmorStandsClient.LOGGER.warn("Failed to register texture: {}", identifier, e);
                 future.completeExceptionally(e);
             }
@@ -104,11 +99,17 @@ public final class TextureUtils {
         return future;
     }
 
+    private static final java.util.Map<Identifier, NativeImage> PIXELS = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private static void releaseNow(Identifier identifier) {
+        Minecraft.getInstance().getTextureManager().release(identifier);
+        NativeImage old = PIXELS.remove(identifier);
+        if (old != null) old.close();
+    }
+
     public static void unregisterTexture(Identifier identifier) {
         if (!PlayerArmorStandsClient.MOD_ID.equals(identifier.getNamespace())) return;
-        Minecraft.getInstance().execute(() ->
-                Minecraft.getInstance().getTextureManager().release(identifier)
-        );
+        Minecraft.getInstance().execute(() -> releaseNow(identifier));
         clearOverlayCacheFor(identifier);
     }
 
@@ -140,24 +141,17 @@ public final class TextureUtils {
      */
     @Nullable
     public static NativeImage copyNativeImage(Identifier identifier) {
-        AbstractTexture texture = Minecraft.getInstance().getTextureManager().getTexture(identifier);
-        if (texture instanceof DynamicTexture dynamicTexture) {
-            NativeImage pixels = dynamicTexture.getPixels();
-            if (pixels == null) {
-                return null;
-            }
-
+        NativeImage pixels = PIXELS.get(identifier);
+        if (pixels != null) {
             NativeImage copy = new NativeImage(pixels.getWidth(), pixels.getHeight(), true);
             copy.copyFrom(pixels);
             return copy;
         }
 
-        if (texture instanceof SimpleTexture resourceTexture) {
-            try {
-                return resourceTexture.loadContents(Minecraft.getInstance().getResourceManager()).image();
-            } catch (Exception e) {
-                PlayerArmorStandsClient.LOGGER.warn("Failed to load texture image for: {}", identifier, e);
-            }
+        try {
+            return TextureContents.load(Minecraft.getInstance().getResourceManager(), identifier).image();
+        } catch (Exception e) {
+            PlayerArmorStandsClient.LOGGER.warn("Failed to load texture image for: {}", identifier, e);
         }
         return null;
     }
@@ -301,9 +295,7 @@ public final class TextureUtils {
     }
 
     private static void releaseTexture(Identifier identifier) {
-        Minecraft.getInstance().execute(() ->
-                Minecraft.getInstance().getTextureManager().release(identifier)
-        );
+        Minecraft.getInstance().execute(() -> releaseNow(identifier));
     }
 
     private record OverlayKey(

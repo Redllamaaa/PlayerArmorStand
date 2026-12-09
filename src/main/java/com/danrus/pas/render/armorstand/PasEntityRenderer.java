@@ -41,7 +41,7 @@ public class PasEntityRenderer extends LivingEntityRenderer<ArmorStand, ArmorSta
         this.armorStandRenderer = new ArmorStandRenderer(context);
         this.pasRenderer = new PasRenderer(
                 new PlayerArmorStandModel(PlayerArmorStandModel.createBodyLayer(CubeDeformation.NONE).bakeRoot()),
-                new PlayerArmorStandModel(PlayerArmorStandModel.createBodyLayer(CubeDeformation.NONE).apply(HumanoidModel.BABY_TRANSFORMER).bakeRoot()),
+                new PlayerArmorStandModel(PlayerArmorStandModel.createBodyLayer(CubeDeformation.NONE).apply(net.minecraft.client.model.geom.builders.MeshTransformer.scaling(0.5f)).bakeRoot()),
                 false
         );
 

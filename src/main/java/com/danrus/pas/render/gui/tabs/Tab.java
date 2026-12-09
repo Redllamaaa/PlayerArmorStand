@@ -28,7 +28,7 @@ public class Tab {
 
     public void setVisible(boolean visible) {
         for (AbstractWidget widget : widgets) {
-            widget.visible = visible;
+            widget.setVisible(visible);
             widget.active = visible;
         }
     }

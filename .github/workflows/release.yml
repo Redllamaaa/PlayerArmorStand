@@ -35,7 +35,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - run: ./gradlew :26.3-fabric:build
+      - run: ./gradlew :26.4-fabric:build
 
       - name: Publish release
         env:
@@ -43,6 +43,6 @@ jobs:
         run: |
           v=$(grep '^mod.version=' gradle.properties | cut -d= -f2)
           s=${GITHUB_SHA::7}
-          jar=$(find versions/26.3-fabric/build/libs -name '*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' ! -name '*-javadoc.jar')
+          jar=$(find versions/26.4-fabric/build/libs -name '*.jar' ! -name '*-sources.jar' ! -name '*-dev.jar' ! -name '*-javadoc.jar')
           gh release create "v$v-$s" $jar -R "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" --title "v$v ($s)" --generate-notes

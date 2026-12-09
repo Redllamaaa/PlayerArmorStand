@@ -26,11 +26,11 @@ public class TextWidget extends AbstractWidget {
     //renderWidget
     //? >=26.1
     extractWidgetRenderState
-    //~ screen_render
-    (GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    (GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX(), mouseY = guiGraphics.mouseY(); float partialTick = guiGraphics.partialTicks();
         guiGraphics.centeredText(Minecraft.getInstance().font, this.getMessage(), this.getX() + this.getWidth() / 2 - (hasTooltip ? 4 : 0), this.getY() + (this.getHeight() - Minecraft.getInstance().font.lineHeight) / 2, 16777215 | (int) (this.alpha * 255) << 24);
         if (hasTooltip) {
-            guiGraphics.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, QUESTION_MARK_ICON, this.getX() + Minecraft.getInstance().font.width(getMessage()) / 3 + this.getWidth() / 2 + 13, this.getY() + (this.getHeight() - Minecraft.getInstance().font.lineHeight) / 2 - 1, 9, 9);
+            guiGraphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, QUESTION_MARK_ICON, this.getX() + Minecraft.getInstance().font.width(getMessage()) / 3 + this.getWidth() / 2 + 13, this.getY() + (this.getHeight() - Minecraft.getInstance().font.lineHeight) / 2 - 1, 9, 9);
         }
     }
 

@@ -42,9 +42,10 @@ public class TabButton extends Button {
     //renderContents
     //? >=26.1
     extractContents
-    (GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    (GuiGraphicsExtractor guiGraphics) {
+        int mouseX = guiGraphics.mouseX(), mouseY = guiGraphics.mouseY(); float partialTick = guiGraphics.partialTicks();
         Minecraft minecraft = Minecraft.getInstance();
-        guiGraphics.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, TAB_BUTTON_SPRITES.get(this.active, this.isHoveredOrFocused()), this.getX(), this.getY(), this.getWidth(), this.getHeight() /*? >= 1.21.4 {*/, ModUtils.getARGBwhite(this.alpha)/*?}*/);
+        guiGraphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, TAB_BUTTON_SPRITES.get(this.active, (this.isHovered() || this.isFocused())), this.getX(), this.getY(), this.getWidth(), this.getHeight() /*? >= 1.21.4 {*/, ModUtils.getARGBwhite(this.alpha)/*?}*/);
 
         //? <1.21.11
         //this.renderString(guiGraphics, minecraft.font, 16777215 | Mth.ceil(this.alpha * 255.0F) << 24);

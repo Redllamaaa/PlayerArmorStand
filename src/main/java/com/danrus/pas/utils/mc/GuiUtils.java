@@ -36,10 +36,10 @@ public class GuiUtils {
     public static void controlButtonActivity(Supplier<Boolean> activate, Supplier<Boolean> disactivate, Button button) {
         if (activate.get()) {
             button.active = true;
-            button.visible = true;
+            button.setVisible(true);
         } else if (disactivate.get()) {
             button.active = false;
-            button.visible = false;
+            button.setVisible(false);
         }
     }
 }
